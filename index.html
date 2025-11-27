@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Estudos - IBGE APM</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    IBGE APM
+                </h1>
+                <div class="user-info">
+                    <span class="user-name" id="userName">Usuário</span>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard -->
+            <section class="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card streak-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Ofensiva</h3>
+                            <p class="stat-number" id="streakCount">0</p>
+                            <span class="stat-label">dias consecutivos</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card progress-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Progresso Geral</h3>
+                            <p class="stat-number" id="overallProgress">0%</p>
+                            <span class="stat-label">concluído</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card time-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Tempo Hoje</h3>
+                            <p class="stat-number" id="todayTime">0h</p>
+                            <span class="stat-label">estudadas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Now Button -->
+                <div class="study-now-section">
+                    <button class="study-now-btn" id="studyNowBtn">
+                        <i class="fas fa-play"></i>
+                        Estudar Agora
+                    </button>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="subjects">
+                    <i class="fas fa-book"></i>
+                    Disciplinas
+                </button>
+                <button class="nav-tab" data-tab="schedule">
+                    <i class="fas fa-calendar"></i>
+                    Cronograma
+                </button>
+                <button class="nav-tab" data-tab="progress">
+                    <i class="fas fa-chart-bar"></i>
+                    Progresso
+                </button>
+                <button class="nav-tab" data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    Configurações
+                </button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Subjects Tab -->
+                <div class="tab-pane active" id="subjects">
+                    <div class="subjects-grid" id="subjectsGrid">
+                        <!-- Subjects will be dynamically loaded here -->
+                    </div>
+                </div>
+
+                <!-- Schedule Tab -->
+                <div class="tab-pane" id="schedule">
+                    <div class="schedule-section">
+                        <h2>Cronograma de Estudos</h2>
+                        <div class="schedule-config">
+                            <div class="config-group">
+                                <label for="hoursPerDay">Horas por dia:</label>
+                                <select id="hoursPerDay">
+                                    <option value="1">1 hora</option>
+                                    <option value="2" selected>2 horas</option>
+                                    <option value="3">3 horas</option>
+                                    <option value="4">4 horas</option>
+                                    <option value="5">5 horas</option>
+                                </select>
+                            </div>
+                            <div class="config-group">
+                                <label>Dias da semana:</label>
+                                <div class="days-checkbox">
+                                    <label><input type="checkbox" value="Segunda" checked> Segunda</label>
+                                    <label><input type="checkbox" value="Terça" checked> Terça</label>
+                                    <label><input type="checkbox" value="Quarta" checked> Quarta</label>
+                                    <label><input type="checkbox" value="Quinta" checked> Quinta</label>
+                                    <label><input type="checkbox" value="Sexta" checked> Sexta</label>
+                                    <label><input type="checkbox" value="Sábado"> Sábado</label>
+                                    <label><input type="checkbox" value="Domingo"> Domingo</label>
+                                </div>
+                            </div>
+                            <button class="save-schedule-btn" id="saveScheduleBtn">
+                                <i class="fas fa-save"></i>
+                                Salvar Cronograma
+                            </button>
+                        </div>
+                        <div class="weekly-schedule" id="weeklySchedule">
+                            <!-- Weekly schedule will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Tab -->
+                <div class="tab-pane" id="progress">
+                    <div class="progress-section">
+                        <h2>Progresso por Disciplina</h2>
+                        <div class="progress-list" id="progressList">
+                            <!-- Progress bars will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-pane" id="settings">
+                    <div class="settings-section">
+                        <h2>Configurações</h2>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <label for="userNameInput">Nome do usuário:</label>
+                                <input type="text" id="userNameInput" placeholder="Digite seu nome">
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="motivationalSounds" checked>
+                                    Sons motivacionais
+                                </label>
+                            </div>
+                            <button class="save-settings-btn" id="saveSettingsBtn">
+                                <i class="fas fa-save"></i>
+                                Salvar Configurações
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="videoTitle">Título do Vídeo</h3>
+                <button class="close-btn" id="closeVideoModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <iframe id="videoPlayer" width="100%" height="400" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-info">
+                    <p id="videoDescription"></p>
+                    <p class="video-duration"><strong>Duração:</strong> <span id="videoDuration"></span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="complete-btn" id="completeVideoBtn">
+                    <i class="fas fa-check"></i>
+                    Marcar como Concluído
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
